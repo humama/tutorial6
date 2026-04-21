@@ -88,3 +88,13 @@ Jika dilihat pada file `src/main.rs`, program yang dibuat hanya memanfaatkan sat
 Akibatnya, ketika sebuah request dikirim ke endpoint `'/sleep'` tepat sebelum request lain dikirim ke endpoint `'/'`, maka request kedua akan mengalami penundaan. Request tersebut harus menunggu hingga request pertama selesai diproses dan menerima response terlebih dahulu.
 
 </details>
+
+## Reflection 5
+<details>
+<summary> Commit 5 Reflection notes</summary>
+
+Sebuah *thread pool* merupakan kumpulan thread yang digunakan untuk menjalankan task-task yang diberikan secara *concurrent*. Ketika sebuah task diterima oleh *thread pool*, task tersebut akan dimasukkan ke dalam sebuah *queue* yang berisi daftar task yang menunggu untuk dieksekusi. Selanjutnya, thread yang sedang tidak aktif akan memeriksa *queue* tersebut. Jika terdapat task yang tersedia, maka thread akan mengambil task dari *queue* dan langsung mengeksekusinya. Karena setiap thread dapat berjalan secara bersamaan, masing-masing thread dalam *thread pool* mampu mengerjakan task yang berbeda pada waktu yang sama tanpa perlu menunggu thread lain selesai.
+
+Penerapan *design pattern thread pool* memiliki beberapa keunggulan dibandingkan penggunaan thread secara manual. Salah satu perbedaan utama adalah lebih sedikitnya proses alokasi dan dealokasi thread beserta resource yang digunakan. Hal ini dikarenakan *thread pool* hanya membuat sejumlah thread pada saat inisialisasi awal. Selain itu, thread yang telah menyelesaikan task tidak langsung dihapus, melainkan tetap aktif dan menunggu task berikutnya di dalam *queue* internal. Dengan pendekatan ini, overhead akibat pembuatan dan penghancuran thread dapat dikurangi secara signifikan.
+
+</details>
