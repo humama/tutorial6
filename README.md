@@ -11,3 +11,16 @@ Kemudian, method `take_while()` dipanggil pada iterator `Map` tersebut untuk mel
 Macro `println!()` selanjutnya digunakan untuk mencetak isi dari koleksi `http_request` ke dalam console.
 
 </details>
+
+## Reflection 2
+<details>
+<summary> Commit 2 Reflection notes</summary>
+
+Fungsi `fs::read_to_string()` digunakan untuk membaca isi dari file `hello.html`, kemudian method `unwrap()` dipanggil untuk memperoleh nilai hasil pembacaannya. Selanjutnya, konten dari file `hello.html` yang telah diperoleh tersebut disimpan ke dalam variabel `contents`.
+
+Variabel `response` merupakan sebuah string yang merepresentasikan HTTP response, yang terdiri dari status line, header `Content-Length`, serta response body. String ini disusun sedemikian rupa sehingga nilai untuk status line, header `Content-Length`, dan response body diambil masing-masing dari variabel `status_line`, `length`, dan `contents`.
+
+Karena method `stream.write_all()` hanya menerima data dalam bentuk bytes sebagai argumen, maka variabel `response` perlu dikonversi terlebih dahulu menjadi bytes menggunakan method `response.as_bytes()`. Terakhir, HTTP response tersebut dituliskan ke dalam TCP stream agar dapat dikirim kembali ke pihak yang mengirimkan request.
+
+![Commit 2 screen capture](assets/images/commit2.png)
+</details>
