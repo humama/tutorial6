@@ -98,3 +98,15 @@ Sebuah *thread pool* merupakan kumpulan thread yang digunakan untuk menjalankan 
 Penerapan *design pattern thread pool* memiliki beberapa keunggulan dibandingkan penggunaan thread secara manual. Salah satu perbedaan utama adalah lebih sedikitnya proses alokasi dan dealokasi thread beserta resource yang digunakan. Hal ini dikarenakan *thread pool* hanya membuat sejumlah thread pada saat inisialisasi awal. Selain itu, thread yang telah menyelesaikan task tidak langsung dihapus, melainkan tetap aktif dan menunggu task berikutnya di dalam *queue* internal. Dengan pendekatan ini, overhead akibat pembuatan dan penghancuran thread dapat dikurangi secara signifikan.
 
 </details>
+
+## Bonus Reflection
+<details>
+<summary> Commit Bonus Reflection notes</summary>
+
+Perbedaan utama antara function `new` dan `build` terletak pada *return type* serta mekanisme penanganan error yang digunakan. Function `build` tidak memakai macro `assert!` untuk melakukan validasi terhadap argumen `size`, melainkan memanfaatkan varian `Err` dari enum `Result`.
+
+Apabila function `build` menerima input yang tidak valid, maka function tersebut akan mengembalikan nilai `Err` yang berisi instance `PoolCreationError` sebagai representasi terjadinya kesalahan dalam proses pembuatan *thread pool*. Sebaliknya, jika input yang diterima valid, function `build` akan mengembalikan nilai `Ok` yang berisi instance `ThreadPool` yang baru.
+
+Dengan kata lain, function `build` memiliki *return type* berupa `Result<ThreadPool, PoolCreationError>`, berbeda dengan function `new` yang hanya memiliki *return type* `ThreadPool`. Penggunaan `Result` sebagai *return type* memungkinkan error yang terjadi di dalam function `build` untuk dipropagasikan ke bagian pemanggil, sehingga dapat ditangani (*di-handle*) dengan lebih fleksibel.
+
+</details>
