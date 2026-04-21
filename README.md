@@ -24,3 +24,55 @@ Karena method `stream.write_all()` hanya menerima data dalam bentuk bytes sebaga
 
 ![Commit 2 screen capture](assets/images/commit2.png)
 </details>
+
+## Reflection 3
+<details>
+<summary> Commit 3 Reflection notes</summary>
+
+
+```rust
+ let (status_line, filename) = if request_line == "GET / HTTP/1.1" {
+     ("HTTP/1.1 200 OK", "hello.html")
+ } else {
+     ("HTTP/1.1 404 NOT FOUND", "404.html")
+ };
+```
+
+Kode di atas merupakan potongan kode yang diambil dari method `handle_connection()` pada file `src/main.rs`. Pada potongan tersebut, dilakukan pengecekan terhadap HTTP request yang diterima dengan menggunakan ekspresi *if-else*. Ekspresi ini akan mengembalikan nilai `("HTTP/1.1 200 OK", "hello.html")` apabila HTTP request mengarah ke path `'/'`, dan nilai `("HTTP/1.1 404 NOT FOUND", "404.html")` apabila request mengarah ke path selain `'/'`.
+
+Nilai tuple yang dihasilkan kemudian di-*assign* ke variabel `status_line` dan `filename` secara berurutan. Variabel `status_line` digunakan untuk menentukan status dari HTTP response yang akan dikirimkan, sedangkan variabel `filename` dimanfaatkan oleh fungsi `fs::read_to_string()` untuk menentukan file mana yang akan dibaca dan dijadikan sebagai response body.
+
+Sebelumnya, saya menuliskan kode untuk melakukan pengecekan HTTP request sebagai berikut:
+
+```rust
+if request_line == "GET / HTTP/1.1" {
+    let status_line = "HTTP/1.1 200 OK";
+    let contents = fs::read_to_string("hello.html").unwrap();
+    let length = contents.len();
+
+    let response = format!(
+        "{status_line}\r\nContent-Length: {length}\r\n\r\n{contents}"
+    );
+
+    stream.write_all(response.as_bytes()).unwrap();
+} else {
+    let status_line = "HTTP/1.1 404 NOT FOUND";
+    let contents = fs::read_to_string("404.html").unwrap();
+    let length = contents.len();
+
+    let response = format!(
+        "{status_line}\r\nContent-Length: {length}\r\n\r\n{contents}"
+    );
+
+    stream.write_all(response.as_bytes()).unwrap();
+}
+```
+
+Pada potongan kode tersebut, terlihat adanya duplikasi di beberapa bagian. Sebagai contoh, variabel `status_line`, `contents`, `length`, dan `response` didefinisikan dua kali pada dua cabang kondisi yang berbeda. Perbedaan di antara keduanya hanya terletak pada nilai yang diberikan kepada variabel-variabel tersebut. Selain itu, variabel `response` serta pemanggilan method `stream.write_all()` memiliki struktur yang sama pada kedua cabang kondisi.
+
+Kondisi ini termasuk *code smell* karena adanya pengulangan kode yang tidak perlu. Oleh karena itu, perlu dilakukan proses *refactoring* agar duplikasi dapat dihilangkan. Dengan melakukan *refactoring*, kode menjadi lebih ringkas, mudah dibaca, dan lebih terstruktur.
+
+Berikut image yang menunjukkan response dari GET request ke <a>http://127.0.0.1:7878/bad</a>:
+ 
+![Commit 3 screen capture](assets/images/commit3.png)
+</details>
