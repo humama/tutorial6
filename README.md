@@ -76,3 +76,15 @@ Berikut image yang menunjukkan response dari GET request ke <a>http://127.0.0.1:
  
 ![Commit 3 screen capture](assets/images/commit3.png)
 </details>
+
+## Reflection 4
+<details>
+<summary> Commit 4 Reflection notes</summary>
+
+Ketika sebuah request masuk, program akan menerima dan memproses request tersebut menggunakan salah satu thread yang tersedia. Apabila semua thread sedang sibuk, maka program tidak dapat menangani request baru karena tidak ada thread yang siap untuk memprosesnya.
+
+Jika dilihat pada file `src/main.rs`, program yang dibuat hanya memanfaatkan satu thread, yaitu *main thread*. Karena hanya terdapat satu thread yang bertugas memproses request, program tidak bisa menangani request lain selama proses tersebut masih berjalan.
+
+Akibatnya, ketika sebuah request dikirim ke endpoint `'/sleep'` tepat sebelum request lain dikirim ke endpoint `'/'`, maka request kedua akan mengalami penundaan. Request tersebut harus menunggu hingga request pertama selesai diproses dan menerima response terlebih dahulu.
+
+</details>
